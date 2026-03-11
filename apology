@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Preeti ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #87CEEB, #E0F7FA);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Nunito', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        /* --- The Cloud Character (Abhishek) --- */
+        .cloud-container {
+            position: relative;
+            width: 150px;
+            height: 100px;
+            margin: 0 auto 20px;
+            transition: transform 0.5s ease;
+        }
+
+        .cloud-body {
+            background: #fff;
+            width: 150px;
+            height: 80px;
+            border-radius: 50px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .cloud-top {
+            background: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            position: absolute;
+            top: -25px;
+            left: 20px;
+            z-index: 3;
+        }
+
+        .cloud-top-right {
+            background: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            position: absolute;
+            top: -35px;
+            left: 55px;
+            z-index: 4;
+        }
+
+        .cloud-top-left {
+            background: #fff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            position: absolute;
+            top: -20px;
+            left: 85px;
+            z-index: 3;
+        }
+
+        /* Face */
+        .face {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 5;
+        }
+
+        .eye {
+            width: 12px;
+            height: 12px;
+            background: #333;
+            border-radius: 50%;
+            animation: blink 4s infinite;
+        }
+
+        .mouth {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 10px;
+            border-bottom: 3px solid #333;
+            border-radius: 0 0 20px 20px;
+            transition: all 0.5s;
+        }
+
+        /* --- The Magic Star (The Consoled) --- */
+        .star {
+            position: absolute;
+            top: -40px;
+            right: -30px;
+            font-size: 40px;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+        }
+
+        .star.shine {
+            opacity: 1;
+            transform: scale(1) rotate(360deg);
+        }
+
+        /* --- Speech Bubble --- */
+        .speech-bubble {
+            background: #fff;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            position: relative;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #555;
+            font-weight: bold;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: #fff transparent;
+            display: block;
+            width: 0;
+        }
+
+        /* --- Controls --- */
+        .btn {
+            background: #FF6B6B;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Fredoka One', cursive;
+            box-shadow: 0 5px 0 #D64545;
+            transition: transform 0.1s;
+            display: none; /* Hidden initially */
+        }
+
+        .btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 0 0 #D64545;
+        }
+
+        /* --- Animations --- */
+        @keyframes blink {
+            0%, 96%, 100% { transform: scaleY(1); }
+            98% { transform: scaleY(0.1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- Final Scene --- */
+        .final-message {
+            display: none;
+            color: #FF6B6B;
+            font-family: 'Fredoka One', cursive;
+            font-size: 3rem;
+            text-shadow: 2px 2px 0px #fff;
+            animation: pop 1s ease;
+        }
+
+        .heart {
+            color: red;
+            font-size: 2rem;
+            animation: beat 1s infinite;
+            display: inline-block;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- The Cloud Character -->
+        <div class="cloud-container" id="cloud">
+            <div class="cloud-top"></div>
+            <div class="cloud-top-right"></div>
+            <div class="cloud-top-left"></div>
+            <div class="cloud-body">
+                <div class="face">
+                    <div class="eye"></div>
+                    <div class="eye"></div>
+                </div>
+                <div class="mouth" id="mouth"></div>
+            </div>
+            <!-- The Magic Star -->
+            <div class="star" id="star">✨</div>
+        </div>
+
+        <!-- The Story Text -->
+        <div class="speech-bubble" id="bubble">
+            Hi Preeti...
+        </div>
+
+        <!-- The Button -->
+        <button class="btn" id="nextBtn" onclick="nextScene()">Continue</button>
+
+        <!-- Final Message -->
+        <div class="final-message" id="finalMsg">
+            I'm Sorry! <br> <span class="heart">❤️</span> <br> - Abhishek
+        </div>
+    </div>
+
+    <script>
+        let scene = 0;
+        const bubble = document.getElementById('bubble');
+        const mouth = document.getElementById('mouth');
+        const star = document.getElementById('star');
+        const btn = document.getElementById('nextBtn');
+        const cloud = document.getElementById('cloud');
+        const finalMsg = document.getElementById('finalMsg');
+
+        // Initial setup
+        bubble.style.opacity = '1';
+        bubble.style.transform = 'translateY(0)';
+
+        function nextScene() {
+            // Hide button temporarily
+            btn.style.display = 'none';
+
+            if (scene === 0) {
+                // Scene 1: Sad
+                bubble.innerText = "I messed up, and I feel really bad.";
+                mouth.style.borderBottom = "none"; // Frown
+                mouth.style.borderTop = "3px solid #333";
+                mouth.style.borderRadius = "20px 20px 0 0";
+                cloud.style.animation = "float 3s ease-in-out infinite";
+                scene++;
+                setTimeout(() => { btn.style.display = 'inline-block'; }, 2000);
+            } 
+            else if (scene === 1) {
+                // Scene 2: Star appears
+                bubble.innerText = "But I really want to fix things with you.";
+                star.classList.add('shine'); // Star appears
+                mouth.style.borderTop = "none"; // Reset
+                mouth.style.borderBottom = "3px solid #333"; // Neutral
+                scene++;
+                setTimeout(() => { btn.style.display = 'inline-block'; }, 2000);
+            }
+            else if (scene === 2) {
+                // Scene 3: Consoled
+                bubble.innerText = "I promise to be better. Can you forgive me?";
+                mouth.style.borderRadius = "0 0 20px 20px"; // Smile
+                scene++;
+                setTimeout(() => { btn.style.display = 'inline-block'; }, 2000);
+            }
+            else if (scene === 3) {
+                // Scene 4: Happy
+                bubble.innerText = "Thank you! I love you, Preeti!";
+                cloud.style.transform = "scale(1.1)"; // Cloud gets bigger/happy
+                star.style.top = "-60px"; // Star moves closer
+                scene++;
+                setTimeout(() => { btn.style.display = 'inline-block'; }, 2000);
+            }
+            else if (scene === 4) {
+                // Scene 5: Final
+                bubble.style.display = 'none';
+                btn.style.display = 'none';
+                finalMsg.style.display = 'block';
+                // Confetti effect (simple CSS particles could be added here, but keeping it simple)
+            }
+        }
+    </script>
+</body>
+</html>
